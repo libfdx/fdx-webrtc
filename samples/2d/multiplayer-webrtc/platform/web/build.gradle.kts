@@ -16,7 +16,7 @@ base {
 }
 
 dependencies {
-    implementation(project(":samples:multiplayer:2d-webrtc:core"))
+    implementation(project(":samples:2d:multiplayer-webrtc:core"))
     implementation(libs.teavm.jso)
     implementation(libs.teavm.jso.apis)
     implementation(libs.teavm.jso.impl)
@@ -36,23 +36,23 @@ dependencies {
 tasks.register("multiplayer_2d_webrtc_webgl_js_build") {
     group = "application"
     description = "Builds the WebRTC multiplayer 2D WebGL JavaScript web application."
-    dependsOn(":samples:multiplayer:2d-webrtc:platform:plugin:libfdx_web_js_webgl_build")
+    dependsOn(":samples:2d:multiplayer-webrtc:platform:plugin:libfdx_web_js_webgl_build")
 }
 
 tasks.register("multiplayer_2d_webrtc_webgl_js_run") {
     group = "application"
     description = "Builds and serves the WebRTC multiplayer 2D WebGL JavaScript web application."
-    dependsOn(":samples:multiplayer:2d-webrtc:platform:plugin:libfdx_web_js_webgl_run")
+    dependsOn(":samples:2d:multiplayer-webrtc:platform:plugin:libfdx_web_js_webgl_run")
 }
 
 tasks.register("multiplayer_2d_webrtc_webgpu_js_build") {
     group = "application"
     description = "Builds the WebRTC multiplayer 2D WebGPU JavaScript web application."
-    dependsOn(":samples:multiplayer:2d-webrtc:platform:plugin:libfdx_web_js_webgpu_build")
+    dependsOn(":samples:2d:multiplayer-webrtc:platform:plugin:libfdx_web_js_webgpu_build")
 }
 
 tasks.register("multiplayer_2d_webrtc_webgpu_js_run") {
     group = "application"
     description = "Builds and serves the WebRTC multiplayer 2D WebGPU JavaScript web application."
-    dependsOn(":samples:multiplayer:2d-webrtc:platform:plugin:libfdx_web_js_webgpu_run")
+    dependsOn(":samples:2d:multiplayer-webrtc:platform:plugin:libfdx_web_js_webgpu_run")
 }

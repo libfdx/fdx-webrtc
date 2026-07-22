@@ -36,7 +36,7 @@ base {
 }
 
 dependencies {
-    implementation(project(":samples:multiplayer:2d-webrtc:core"))
+    implementation(project(":samples:2d:multiplayer-webrtc:core"))
     if (LibExt.usePublishedLibfdx) {
         implementation("${LibExt.fdxGroup}:application:${LibExt.fdxSnapshotVersion}")
         implementation("${LibExt.fdxGroup}:display:${LibExt.fdxSnapshotVersion}")

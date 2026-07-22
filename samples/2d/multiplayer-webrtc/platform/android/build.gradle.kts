@@ -31,7 +31,7 @@ android {
 val adbExecutable = androidComponents.sdkComponents.adb
 
 dependencies {
-    implementation(project(":samples:multiplayer:2d-webrtc:core"))
+    implementation(project(":samples:2d:multiplayer-webrtc:core"))
     if (LibExt.usePublishedLibfdx) {
         implementation("${LibExt.fdxGroup}:backend_android:${LibExt.fdxSnapshotVersion}")
         implementation("${LibExt.fdxGroup}:wgpu_android_jni:${LibExt.fdxSnapshotVersion}")

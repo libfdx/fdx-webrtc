@@ -37,8 +37,8 @@ base {
 }
 
 dependencies {
-    implementation(project(":samples:multiplayer:2d-webrtc:platform:desktop"))
-    implementation(project(":samples:multiplayer:2d-webrtc:platform:web"))
+    implementation(project(":samples:2d:multiplayer-webrtc:platform:desktop"))
+    implementation(project(":samples:2d:multiplayer-webrtc:platform:web"))
 
     if (LibExt.usePublishedLibfdx) {
         glRuntimeClasspath("${LibExt.fdxGroup}:gl_desktop:${LibExt.fdxSnapshotVersion}")
