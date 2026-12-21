@@ -1,4 +1,7 @@
-package io.github.libfdx.net.webrtc.signaling.server;
+package io.github.libfdx.net.webrtc.signaling.server.policy;
+
+import io.github.libfdx.net.webrtc.signaling.server.WebRtcSignalingJoinContext;
+import io.github.libfdx.net.webrtc.signaling.server.auth.WebRtcSignalingAccessDecision;
 
 /**
  * Authorizes authenticated peers before they join a signaling room.

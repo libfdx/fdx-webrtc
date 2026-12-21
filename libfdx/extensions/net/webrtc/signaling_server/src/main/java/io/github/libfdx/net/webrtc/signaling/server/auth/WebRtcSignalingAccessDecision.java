@@ -1,4 +1,4 @@
-package io.github.libfdx.net.webrtc.signaling.server;
+package io.github.libfdx.net.webrtc.signaling.server.auth;
 
 /**
  * Allow or reject result returned by signaling policy hooks.

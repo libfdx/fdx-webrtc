@@ -1,4 +1,4 @@
-package io.github.libfdx.net.webrtc.signaling.server;
+package io.github.libfdx.net.webrtc.signaling.server.auth;
 
 /**
  * Result returned by signaling authentication hooks.

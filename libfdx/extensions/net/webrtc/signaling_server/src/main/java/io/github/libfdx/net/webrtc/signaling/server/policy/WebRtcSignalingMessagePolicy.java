@@ -1,4 +1,7 @@
-package io.github.libfdx.net.webrtc.signaling.server;
+package io.github.libfdx.net.webrtc.signaling.server.policy;
+
+import io.github.libfdx.net.webrtc.signaling.server.WebRtcSignalingMessageContext;
+import io.github.libfdx.net.webrtc.signaling.server.auth.WebRtcSignalingAccessDecision;
 
 /**
  * Authorizes inbound signaling messages from accepted peers.

@@ -1,4 +1,6 @@
-package io.github.libfdx.net.webrtc.signaling.server;
+package io.github.libfdx.net.webrtc.signaling.server.auth;
+
+import io.github.libfdx.net.webrtc.signaling.server.WebRtcSignalingJoinRequest;
 
 /**
  * Accepts or rejects signaling room joins.
