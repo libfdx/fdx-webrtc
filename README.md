@@ -8,7 +8,8 @@ WebRTC data channels for [libFDX](https://github.com/libfdx/libfdx), a
 
 Use JDK 25 and run the Gradle wrapper from the repository root. On Windows,
 use `.\gradlew.bat` in place of `./gradlew`. Android builds also need the
-Android SDK.
+Android SDK. On Linux, the desktop runtime and native loopback test also
+need ALSA, PulseAudio and X11 client libraries. See the [Ubuntu packages](.github/workflows/build.yml).
 
 Start the signaling server in one terminal and leave it running.
 

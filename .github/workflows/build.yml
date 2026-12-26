@@ -26,6 +26,11 @@ jobs:
         with:
           distribution: temurin
           java-version: 25
+      - name: Install native WebRTC dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            libasound2t64 libpulse0 libx11-6 libxcomposite1 libxfixes3 libxrandr2
       - uses: android-actions/setup-android@v4
       - run: sdkmanager "platforms;android-36" "build-tools;36.0.0"
 
