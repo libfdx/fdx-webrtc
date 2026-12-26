@@ -1,0 +1,131 @@
+name: Build and Upload
+
+on:
+  workflow_call:
+    inputs:
+      isRelease:
+        required: true
+        type: boolean
+      shouldUpload:
+        required: true
+        type: boolean
+      autoPublish:
+        required: false
+        type: boolean
+        default: false
+
+jobs:
+  build:
+    name: Build WebRTC
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - name: Set up JDK
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 25
+
+      - name: Install native WebRTC dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            libasound2t64 libpulse0 libx11-6 libxcomposite1 libxfixes3 libxrandr2
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v4
+
+      - name: Install Android build tools
+        run: sdkmanager "platforms;android-36" "build-tools;36.0.0"
+
+      - name: Identify development snapshot
+        if: ${{ !inputs.isRelease }}
+        run: echo "ORG_GRADLE_PROJECT_extensionSnapshot=${GITHUB_SHA:0:7}-SNAPSHOT" >> "$GITHUB_ENV"
+
+      - name: Check release dependencies and read the version
+        if: ${{ inputs.isRelease }}
+        id: release
+        run: |
+          ./gradlew :verifyReleaseDependencies
+          version="$(./gradlew -q :printExtensionVersion)"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+
+      - name: Test WebRTC and package the multiplayer sample
+        run: |
+          ./gradlew :check \
+            :samples:multiplayer-webrtc:platform:desktop:libfdx_desktop_jvm_gl_build \
+            :samples:multiplayer-webrtc:platform:android:assembleDebug \
+            :samples:multiplayer-webrtc:platform:web:libfdx_web_webgl_build
+
+      - name: Upload test reports on failure
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: webrtc-test-reports
+          path: |
+            webrtc/**/build/reports/tests/test/**
+            webrtc/**/build/test-results/test/TEST-*.xml
+          if-no-files-found: warn
+
+      - name: Prepare snapshot staging files
+        if: ${{ !inputs.isRelease }}
+        run: ./gradlew :prepareSnapshot
+
+      - name: Upload snapshot staging files artifact
+        if: ${{ inputs.shouldUpload && !inputs.isRelease }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: snapshot-deploy-${{ env.ORG_GRADLE_PROJECT_extensionSnapshot }}
+          path: build/snapshot-deploy/
+          if-no-files-found: error
+
+      - name: Upload snapshot to repository
+        if: ${{ inputs.shouldUpload && !inputs.isRelease }}
+        timeout-minutes: 50
+        env:
+          CENTRAL_PORTAL_USERNAME: ${{ secrets.CENTRAL_PORTAL_USERNAME }}
+          CENTRAL_PORTAL_PASSWORD: ${{ secrets.CENTRAL_PORTAL_PASSWORD }}
+        run: ./gradlew :publishSnapshot
+
+      - name: Prepare release staging files
+        if: ${{ inputs.isRelease }}
+        env:
+          SIGNING_KEY: ${{ secrets.PGP_SECRET }}
+          SIGNING_PASSWORD: ${{ secrets.PGP_PASSPHRASE }}
+        run: ./gradlew :prepareRelease
+
+      - name: Upload release staging files artifact
+        if: ${{ inputs.shouldUpload && inputs.isRelease }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: release-staging-${{ steps.release.outputs.version }}
+          path: build/staging-deploy/
+          if-no-files-found: error
+
+      - name: Upload release to repository
+        if: ${{ inputs.shouldUpload && inputs.isRelease }}
+        timeout-minutes: 50
+        env:
+          CENTRAL_PORTAL_USERNAME: ${{ secrets.CENTRAL_PORTAL_USERNAME }}
+          CENTRAL_PORTAL_PASSWORD: ${{ secrets.CENTRAL_PORTAL_PASSWORD }}
+          SIGNING_KEY: ${{ secrets.PGP_SECRET }}
+          SIGNING_PASSWORD: ${{ secrets.PGP_PASSPHRASE }}
+          CENTRAL_PUBLISHING_TYPE: ${{ inputs.autoPublish && 'AUTOMATIC' || 'USER_MANAGED' }}
+        run: ./gradlew :publishRelease
+
+      - name: Create Git tag
+        if: ${{ inputs.shouldUpload && inputs.isRelease }}
+        uses: actions/github-script@v9
+        env:
+          RELEASE_VERSION: ${{ steps.release.outputs.version }}
+        with:
+          script: |
+            await github.rest.git.createRef({
+              ...context.repo,
+              ref: 'refs/tags/' + process.env.RELEASE_VERSION,
+              sha: context.sha
+            });

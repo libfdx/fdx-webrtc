@@ -28,6 +28,11 @@ easyPublishing {
     password.set(providers.environmentVariable("CENTRAL_PORTAL_PASSWORD"))
     signingKey.set(providers.environmentVariable("SIGNING_KEY"))
     signingPassword.set(providers.environmentVariable("SIGNING_PASSWORD"))
+    automaticRelease.set(
+        providers.environmentVariable("CENTRAL_PUBLISHING_TYPE")
+            .map { it.equals("AUTOMATIC", ignoreCase = true) }
+            .orElse(false)
+    )
 
     pomName.set("fdx-webrtc")
     pomDescription.set("WebRTC transports for libFDX on desktop, Android and web, with a standalone signaling server.")
@@ -49,6 +54,16 @@ tasks.check {
         ":samples:multiplayer-webrtc:platform:android:compileDebugJavaWithJavac",
         ":samples:multiplayer-webrtc:platform:web:classes"
     )
+}
+
+val extensionRelease = libs.versions.extensionRelease.get()
+
+tasks.register("printExtensionVersion") {
+    group = "help"
+    description = "Prints the WebRTC release version from the version catalog."
+    doLast {
+        println(extensionRelease)
+    }
 }
 
 val libfdxVersion = libs.versions.libfdx.get()

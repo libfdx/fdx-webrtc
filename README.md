@@ -9,7 +9,7 @@ WebRTC data channels for [libFDX](https://github.com/libfdx/libfdx), a
 Use JDK 25 and run the Gradle wrapper from the repository root. On Windows,
 use `.\gradlew.bat` in place of `./gradlew`. Android builds also need the
 Android SDK. On Linux, the desktop runtime and native loopback test also
-need ALSA, PulseAudio and X11 client libraries. See the [Ubuntu packages](.github/workflows/build.yml).
+need ALSA, PulseAudio and X11 client libraries. See the [Ubuntu packages](.github/workflows/workflow_build_and_upload.yml).
 
 Start the signaling server in one terminal and leave it running.
 
@@ -58,9 +58,24 @@ Add [`webrtc_desktop_jni`](webrtc/platform/desktop_jni/),
 provides a platform factory. The server uses `webrtc_signaling_server`.
 
 The [version catalog](gradle/libs.versions.toml) pins the libFDX libraries
-and Gradle plugin. Extension snapshots default to the first seven characters
-of the **fdx-webrtc** commit SHA followed by `-SNAPSHOT`. Publication is
-manual. Use the same published extension version for all five artifacts.
+and Gradle plugin. Use the same WebRTC version for all five artifacts.
+
+## Publishing
+
+[Pull Request](.github/workflows/workflow_pullrequest.yml) runs tests, builds
+the multiplayer sample for all three platforms and stages the Maven artifacts
+locally. It has no publishing credentials.
+
+[Snapshot](.github/workflows/workflow_snapshot.yml) runs on every push to
+`master`. After the checks pass, it publishes all five libraries to Sonatype
+using the first seven characters of the WebRTC commit followed by `-SNAPSHOT`.
+
+To publish a release, select a released libFDX version and set
+`extensionRelease` in the version catalog. Run
+[Release](.github/workflows/workflow_release.yml) from GitHub Actions.
+Leave `autoPublish` enabled for automatic publication after Central Portal
+validation, or disable it to approve the deployment manually. The workflow
+tags the commit after the release upload succeeds.
 
 ## Verification
 
