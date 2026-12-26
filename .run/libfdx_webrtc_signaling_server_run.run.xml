@@ -10,7 +10,7 @@
       </option>
       <option name="taskNames">
         <list>
-          <option value=":libfdx:extensions:net:webrtc:signaling_server:webrtc_signaling_server_run" />
+          <option value=":webrtc:signaling_server:webrtc_signaling_server_run" />
         </list>
       </option>
       <option name="vmOptions" />

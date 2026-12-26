@@ -1,0 +1,49 @@
+[versions]
+libfdx = "3034b84-SNAPSHOT"
+extensionRelease = "0.0.2"
+easyPublishing = "0.1.2"
+androidGradlePlugin = "9.1.0"
+junit = "5.13.4"
+javaWebsocket = "1.5.7"
+teavm = "0.17.1"
+webrtcAndroid = "137.7151.05"
+webrtcJava = "0.14.0"
+
+[plugins]
+libfdx = { id = "io.github.libfdx", version.ref = "libfdx" }
+android-application = { id = "com.android.application", version.ref = "androidGradlePlugin" }
+android-library = { id = "com.android.library", version.ref = "androidGradlePlugin" }
+easyPublishing = { id = "com.github.xpenatan.easy-publishing", version.ref = "easyPublishing" }
+
+[libraries]
+junit = { module = "org.junit.jupiter:junit-jupiter", version.ref = "junit" }
+junit-launcher = { module = "org.junit.platform:junit-platform-launcher" }
+java-websocket = { module = "org.java-websocket:Java-WebSocket", version.ref = "javaWebsocket" }
+webrtc-android = { module = "io.github.webrtc-sdk:android", version.ref = "webrtcAndroid" }
+webrtc-java = { module = "dev.onvoid.webrtc:webrtc-java", version.ref = "webrtcJava" }
+teavm-jso = { module = "org.teavm:teavm-jso", version.ref = "teavm" }
+teavm-jso-apis = { module = "org.teavm:teavm-jso-apis", version.ref = "teavm" }
+teavm-jso-impl = { module = "org.teavm:teavm-jso-impl", version.ref = "teavm" }
+
+libfdx-backendAndroid = { module = "io.github.libfdx:backend_android", version.ref = "libfdx" }
+libfdx-backendDesktop = { module = "io.github.libfdx:backend_desktop", version.ref = "libfdx" }
+libfdx-backendWeb = { module = "io.github.libfdx:backend_web", version.ref = "libfdx" }
+libfdx-scenarioValidator = { module = "io.github.libfdx:scenario_validator", version.ref = "libfdx" }
+libfdx-scenarioValidatorUiKit = { module = "io.github.libfdx:scenario_validator_ui_kit", version.ref = "libfdx" }
+libfdx-application = { module = "io.github.libfdx:application", version.ref = "libfdx" }
+libfdx-collections = { module = "io.github.libfdx:collections", version.ref = "libfdx" }
+libfdx-display = { module = "io.github.libfdx:display", version.ref = "libfdx" }
+libfdx-g2d = { module = "io.github.libfdx:g2d", version.ref = "libfdx" }
+libfdx-graphics = { module = "io.github.libfdx:graphics", version.ref = "libfdx" }
+libfdx-json = { module = "io.github.libfdx:json", version.ref = "libfdx" }
+libfdx-net = { module = "io.github.libfdx:net", version.ref = "libfdx" }
+libfdx-d3d12Core = { module = "io.github.libfdx:d3d12_core", version.ref = "libfdx" }
+libfdx-glDesktop = { module = "io.github.libfdx:gl_desktop", version.ref = "libfdx" }
+libfdx-glWeb = { module = "io.github.libfdx:gl_web", version.ref = "libfdx" }
+libfdx-vulkanAndroidJni = { module = "io.github.libfdx:vulkan_android_jni", version.ref = "libfdx" }
+libfdx-vulkanDesktop = { module = "io.github.libfdx:vulkan_desktop", version.ref = "libfdx" }
+libfdx-wgpuCore = { module = "io.github.libfdx:wgpu_core", version.ref = "libfdx" }
+libfdx-wgpuAndroidJni = { module = "io.github.libfdx:wgpu_android_jni", version.ref = "libfdx" }
+libfdx-wgpuDesktopFfm = { module = "io.github.libfdx:wgpu_desktop_ffm", version.ref = "libfdx" }
+libfdx-wgpuWeb = { module = "io.github.libfdx:wgpu_web", version.ref = "libfdx" }
+libfdx-uiKit = { module = "io.github.libfdx:ui_kit", version.ref = "libfdx" }
